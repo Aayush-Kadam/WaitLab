@@ -1,0 +1,24 @@
+seed: 12345
+benchmark:
+  alpha: 0.08
+  rho: 0.12
+  eta: 1.20
+  L: 0.25
+  pi: 1.0
+  cbar: 0.55
+operator:
+  n_types: 12
+  arrival_rate: 1.0
+  departure: 0.35
+  meeting_scale: 0.55
+  meeting_elasticity: 0.5
+  congestion: 0.04
+  information: 0.7
+  response_slope: 0.8
+simulation:
+  periods: 300
+  arrivals_per_side: 35
+  initial_agents_per_side: 100
+  departure_probability: 0.03
+  meeting_fraction: 0.35
+

@@ -1,0 +1,48 @@
+{
+  "label": "SYNTHETIC/COMPUTATIONAL - NOT EMPIRICAL VALIDATION",
+  "equilibria": [
+    {
+      "x": 0.0,
+      "kind": "boundary",
+      "stable": true
+    },
+    {
+      "x": 0.03048527459964053,
+      "kind": "interior",
+      "stable": false
+    },
+    {
+      "x": 1.0,
+      "kind": "boundary",
+      "stable": null
+    }
+  ],
+  "operator_solver": {
+    "converged": true,
+    "iterations": 26,
+    "residual": 6.999556489972747e-11
+  },
+  "monte_carlo": [
+    {
+      "n": 500,
+      "bias": 0.00012133758297341334,
+      "rmse": 0.017165379259498757,
+      "sign_recovery_nonzero": 0.5430555555555555,
+      "synthetic": true
+    },
+    {
+      "n": 2000,
+      "bias": 0.0002320271185107944,
+      "rmse": 0.008512186938572341,
+      "sign_recovery_nonzero": 0.59375,
+      "synthetic": true
+    },
+    {
+      "n": 10000,
+      "bias": -0.000101248642585446,
+      "rmse": 0.003809953252330783,
+      "sign_recovery_nonzero": 0.7020833333333333,
+      "synthetic": true
+    }
+  ]
+}

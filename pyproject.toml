@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "waitlab"
+version = "1.0.0"
+description = "Computational companion to Waiting for a Better Pool"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Aayush Kadam"}]
+dependencies = ["numpy>=1.24,<3", "scipy>=1.10,<2", "pandas>=2.0,<4", "matplotlib>=3.7,<4", "pyyaml>=6,<7", "streamlit>=1.57,<2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7,<10", "pytest-cov>=4,<8", "ruff>=0.5,<1", "jupyter>=1,<2", "nbclient>=0.10,<1", "nbformat>=5.10,<6", "build>=1.2,<2"]
+
+[project.scripts]
+waitlab-reproduce = "waitlab.reproduce:main"
+waitlab-check = "waitlab.release_check:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+exclude = ["artifacts", ".venv", "build", "dist"]

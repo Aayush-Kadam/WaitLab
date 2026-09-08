@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use WAITLAB, please cite this software and the accompanying paper."
+title: "WAITLAB: A Computational Laboratory for Strategic Delay and Endogenous Composition"
+type: software
+authors:
+  - family-names: Kadam
+    given-names: Aayush
+version: 1.0.0
+date-released: 2026-09-08
+license: MIT
