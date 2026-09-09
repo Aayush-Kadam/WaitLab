@@ -1,0 +1,29 @@
+{
+  "title": "WAITLAB: A Computational Laboratory for Strategic Delay and Endogenous Composition",
+  "upload_type": "software",
+  "description": "Reproducible computational companion for strategic delay, endogenous pool composition, response-operator diagnostics, synthetic identification, and policy counterfactuals in dynamic matching. All data and estimates are synthetic/computational, not empirical validation.",
+  "creators": [
+    {
+      "name": "Kadam, Aayush"
+    }
+  ],
+  "license": "MIT",
+  "version": "1.0.0",
+  "publication_date": "2026-09-08",
+  "keywords": [
+    "dynamic matching",
+    "strategic delay",
+    "endogenous composition",
+    "response operator",
+    "spectral diagnostics",
+    "synthetic identification",
+    "computational economics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Aayush-Kadam/WaitLab",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

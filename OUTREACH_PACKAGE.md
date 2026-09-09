@@ -2,7 +2,13 @@
 
 ## CV description
 
-**WAITLAB - independent computational research companion.** Implemented and adversarially tested a dynamic-matching model of strategic delay, including fixed-point solvers, numerical response operators, spectral/fold diagnostics, stochastic simulations, synthetic identification, bootstrap/Monte Carlo validation, low-rank recovery, and policy counterfactuals; packaged the work as a reproducible Python project and interactive Streamlit exhibit.
+**WAITLAB — independent computational research companion.** Implemented and adversarially tested a dynamic-matching model of strategic delay, including fixed-point solvers, numerical response operators, spectral/fold diagnostics, stochastic simulations, synthetic identification, bootstrap/Monte Carlo validation, low-rank recovery, and policy counterfactuals; packaged the work as a reproducible Python project and public interactive Streamlit exhibit.
+
+- Repository: https://github.com/Aayush-Kadam/WaitLab
+- Live app: https://ghfupthals7m3sza4lukku.streamlit.app/
+- Release: https://github.com/Aayush-Kadam/WaitLab/releases/tag/v1.0.0
+- Paper: https://github.com/Aayush-Kadam/WaitLab/blob/main/docs/Waiting_for_a_Better_Pool.pdf
+- Computational companion: https://github.com/Aayush-Kadam/WaitLab/blob/main/docs/WAITLAB_Computational_Companion.pdf
 
 ## GitHub tagline
 
@@ -24,7 +30,7 @@ Dear Professor [Surname],
 
 I am writing because your work on [specific paper/topic] closely relates to a question I have been studying: how strategic delay changes not only market thickness but also the endogenous composition of the unmatched pool. I developed a theoretical paper, *Waiting for a Better Pool*, and a reproducible computational companion, WAITLAB, that implements the benchmark, response-operator and spectral diagnostics, synthetic identification exercises, and conditional policy counterfactuals.
 
-The materials are available as [paper link], [code link], [live app link], and [computational note link]. The computational exercises are explicitly synthetic rather than empirical validation. If this overlaps with your current research, I would be grateful for any brief feedback; I would also welcome the opportunity to discuss whether my modeling and research-programming experience could be useful in an RA capacity.
+The [paper](https://github.com/Aayush-Kadam/WaitLab/blob/main/docs/Waiting_for_a_Better_Pool.pdf), [code and reproducibility record](https://github.com/Aayush-Kadam/WaitLab), [live app](https://ghfupthals7m3sza4lukku.streamlit.app/), and [computational companion](https://github.com/Aayush-Kadam/WaitLab/blob/main/docs/WAITLAB_Computational_Companion.pdf) are public. The computational exercises are explicitly synthetic rather than empirical validation. If this overlaps with your current research, I would be grateful for any brief feedback; I would also welcome the opportunity to discuss whether my modeling and research-programming experience could be useful in an RA capacity.
 
 Best regards,  
 Aayush Kadam

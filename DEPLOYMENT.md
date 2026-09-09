@@ -8,6 +8,10 @@
 
 ## Streamlit Community Cloud
 
+**Production app:** https://ghfupthals7m3sza4lukku.streamlit.app/
+
+The public deployment tracks `Aayush-Kadam/WaitLab`, branch `main`, entry point `app.py`, with no application secrets.
+
 1. Sign in at Streamlit Community Cloud with the GitHub account that owns the repository.
 2. Create an app from the repository and select `app.py` as the entrypoint.
 3. Use Python 3.12. No secrets are required.
