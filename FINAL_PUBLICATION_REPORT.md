@@ -10,7 +10,7 @@
 
 **Immutable research tag:** `v1.0.0` at `ecd6a45723b4835087162d0b6e16ffa125f4294f`
 
-**DOI documentation baseline:** to be recorded after commit
+**DOI documentation commit:** `02199f2eec51a3162296344c32886131886bce6c`
 
 ## Versioning decision
 
