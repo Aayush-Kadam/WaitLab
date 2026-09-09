@@ -5,6 +5,7 @@
 **Live app:** https://ghfupthals7m3sza4lukku.streamlit.app/  
 **Research release:** https://github.com/Aayush-Kadam/WaitLab/releases/tag/v1.0.0  
 **Immutable research tag:** `v1.0.0` at `ecd6a45723b4835087162d0b6e16ffa125f4294f`
+**Professor-package commit:** `4377210266a321c7cb56076a384ae16a2496bb1a`
 
 ## Versioning decision
 
@@ -41,8 +42,8 @@ The verified `v1.0.0` tag remains immutable. Final landing-page, public-link, ar
 
 ## DOI status
 
-No DOI is claimed in this report or in `CITATION.cff`. Zenodo-ready metadata are present. A DOI will be added only after a real Zenodo GitHub integration deposit is created and the identifier is verified.
+No DOI is claimed in this report or in `CITATION.cff`. Zenodo-ready metadata are present. GitHub authorization was initiated on 9 September 2026, but the Zenodo/CERN service returned HTTP 503 on both the OAuth callback and repository-settings page. A DOI will be added only after the service recovers, a real deposit is created, and the identifier is verified.
 
 ## Remaining external step
 
-Zenodo account linking/deposition may require the repository owner to authenticate or enable the repository. If that external authorization is unavailable during publication, it is the only remaining optional archival step; the source release and public interactive exhibit remain complete without it.
+Retry Zenodo's GitHub settings page after its service recovers, enable `Aayush-Kadam/WaitLab`, and select **Create release** for `v1.0.0`. This is the only remaining optional archival step; the source release and public interactive exhibit are complete without it.
