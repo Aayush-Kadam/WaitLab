@@ -24,7 +24,6 @@ When agents remain unmatched, they change both market thickness and the composit
 | Versioned release | [WAITLAB v1.0.0 — Initial Research Release](https://github.com/Aayush-Kadam/WaitLab/releases/tag/v1.0.0) |
 | Citable software archive | [Zenodo record and DOI 10.5281/zenodo.22672849](https://doi.org/10.5281/zenodo.22672849) |
 | Reproducibility evidence | [Verification report](REPRODUCIBILITY_REPORT.md) · [Audit report](AUDIT_REPORT.md) |
-| Research outreach | [CV copy, summaries, and email template](OUTREACH_PACKAGE.md) |
 
 ![WAITLAB guided demonstration: mechanism, fold, operator, recovery, and policy](artifacts/demo/waitlab_demo.gif)
 
@@ -73,7 +72,7 @@ See the [full paper-to-code map](docs/PAPER_TO_CODE.md) and [computational speci
 
 ## Verification status
 
-The `v1.0.0` research engine passed 29 tests, Ruff static checks, deterministic reproduction, clean-kernel notebook execution, source/wheel builds, and five-tab Streamlit AppTest coverage. The public deployment was additionally smoke-tested across all five tabs on 9 September 2026. See [FINAL_PUBLICATION_REPORT.md](FINAL_PUBLICATION_REPORT.md) for the final public record.
+The `v1.0.0` research engine passed 29 tests, Ruff static checks, deterministic reproduction, clean-kernel notebook execution, source/wheel builds, and five-tab Streamlit AppTest coverage. The public deployment was additionally smoke-tested across all five tabs on 9 September 2026. See [FINAL_PUBLICATION_REPORT.md](docs/FINAL_PUBLICATION_REPORT.md) for the final public record.
 
 ## Interpretation guardrails
 

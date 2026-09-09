@@ -25,7 +25,6 @@ The verified `v1.0.0` tag remains immutable. Final landing-page, public-link, ar
 - Reproducibility record: `REPRODUCIBILITY_REPORT.md`
 - Adversarial audit: `AUDIT_REPORT.md`
 - Paper-to-code map: `docs/PAPER_TO_CODE.md`
-- Outreach and CV copy: `OUTREACH_PACKAGE.md`
 - Citation metadata: `CITATION.cff`
 - Zenodo deposition metadata: `.zenodo.json`
 - Citable software archive: https://zenodo.org/records/22672849
