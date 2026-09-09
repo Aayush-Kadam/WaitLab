@@ -4,6 +4,8 @@
 **Platform:** Windows, CPython 3.12.10  
 **Environment:** fresh virtual environment at a task-local `work/waitlab-cleanroom` path (not part of the release)
 
+**Archived release:** [WAITLAB v1.0.0 on Zenodo](https://doi.org/10.5281/zenodo.22672849)
+
 ## Commands executed
 
 ```powershell
@@ -56,3 +58,5 @@ This executes tests, static checks, deterministic artifact generation, clean-ker
 ## Reproducibility boundary
 
 The clean-room run verifies the repository on Windows/Python 3.12. CI is configured for Python 3.10, 3.11, and 3.12 on Ubuntu, but hosted GitHub Actions results do not exist until the repository is pushed. Dependency ranges are bounded in `pyproject.toml`; the exact successful environment is recorded above. All generated evidence remains synthetic/computational.
+
+The immutable release source is archived by Zenodo under DOI `10.5281/zenodo.22672849`. The archive corresponds to GitHub tag `v1.0.0`; subsequent DOI and landing-page documentation on `main` does not alter that tagged research release.

@@ -4,8 +4,13 @@
 **Repository:** https://github.com/Aayush-Kadam/WaitLab  
 **Live app:** https://ghfupthals7m3sza4lukku.streamlit.app/  
 **Research release:** https://github.com/Aayush-Kadam/WaitLab/releases/tag/v1.0.0  
+**Zenodo record:** https://zenodo.org/records/22672849
+
+**DOI:** https://doi.org/10.5281/zenodo.22672849
+
 **Immutable research tag:** `v1.0.0` at `ecd6a45723b4835087162d0b6e16ffa125f4294f`
-**Professor-package commit:** `4377210266a321c7cb56076a384ae16a2496bb1a`
+
+**DOI documentation baseline:** to be recorded after commit
 
 ## Versioning decision
 
@@ -23,6 +28,7 @@ The verified `v1.0.0` tag remains immutable. Final landing-page, public-link, ar
 - Outreach and CV copy: `OUTREACH_PACKAGE.md`
 - Citation metadata: `CITATION.cff`
 - Zenodo deposition metadata: `.zenodo.json`
+- Citable software archive: https://zenodo.org/records/22672849
 
 ## Verification record
 
@@ -39,11 +45,12 @@ The verified `v1.0.0` tag remains immutable. Final landing-page, public-link, ar
 | Public five-tab navigation smoke test | Pass — all five tabs selected successfully |
 | Public-link audit | Pass after final documentation commit |
 | Clean Git status | Pass after final publication commit |
+| Zenodo record and software archive | Pass — record `22672849`, `Aayush-Kadam/WaitLab-v1.0.0.zip` |
 
 ## DOI status
 
-No DOI is claimed in this report or in `CITATION.cff`. Zenodo-ready metadata are present. GitHub authorization was initiated on 9 September 2026, but the Zenodo/CERN service returned HTTP 503 on both the OAuth callback and repository-settings page. A DOI will be added only after the service recovers, a real deposit is created, and the identifier is verified.
+Zenodo published WAITLAB v1.0.0 on 9 September 2026 as record `22672849`, DOI [`10.5281/zenodo.22672849`](https://doi.org/10.5281/zenodo.22672849). The public API reports status `published` / state `done`, creator `Kadam, Aayush`, version `v1.0.0`, MIT license, the GitHub repository and tagged-source links, the release description and synthetic/computational disclaimer, and the archived software file `Aayush-Kadam/WaitLab-v1.0.0.zip` (733,164 bytes).
 
-## Remaining external step
+## Remaining external steps
 
-Retry Zenodo's GitHub settings page after its service recovers, enable `Aayush-Kadam/WaitLab`, and select **Create release** for `v1.0.0`. This is the only remaining optional archival step; the source release and public interactive exhibit are complete without it.
+None. The source release, live interactive exhibit, and citable Zenodo archive are public.

@@ -1,6 +1,7 @@
 # WAITLAB
 
 [![Release](https://img.shields.io/github/v/release/Aayush-Kadam/WaitLab?label=release)](https://github.com/Aayush-Kadam/WaitLab/releases/tag/v1.0.0)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22672849.svg)](https://doi.org/10.5281/zenodo.22672849)
 [![Verification](https://github.com/Aayush-Kadam/WaitLab/actions/workflows/ci.yml/badge.svg)](https://github.com/Aayush-Kadam/WaitLab/actions/workflows/ci.yml)
 [![Python 3.10–3.12](https://img.shields.io/badge/python-3.10--3.12-3776AB)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -21,6 +22,7 @@ When agents remain unmatched, they change both market thickness and the composit
 | Source paper | [*Waiting for a Better Pool* (PDF)](docs/Waiting_for_a_Better_Pool.pdf) |
 | Computational companion | [Nine-page companion (PDF)](docs/WAITLAB_Computational_Companion.pdf) |
 | Versioned release | [WAITLAB v1.0.0 — Initial Research Release](https://github.com/Aayush-Kadam/WaitLab/releases/tag/v1.0.0) |
+| Citable software archive | [Zenodo record and DOI 10.5281/zenodo.22672849](https://doi.org/10.5281/zenodo.22672849) |
 | Reproducibility evidence | [Verification report](REPRODUCIBILITY_REPORT.md) · [Audit report](AUDIT_REPORT.md) |
 | Research outreach | [CV copy, summaries, and email template](OUTREACH_PACKAGE.md) |
 
@@ -83,4 +85,4 @@ The `v1.0.0` research engine passed 29 tests, Ruff static checks, deterministic 
 
 ## Citation and license
 
-Citation metadata are in [`CITATION.cff`](CITATION.cff). Code is released under the [MIT License](LICENSE); see [CONTRIBUTING.md](CONTRIBUTING.md) for verification expectations.
+Cite WAITLAB v1.0.0 using [DOI 10.5281/zenodo.22672849](https://doi.org/10.5281/zenodo.22672849). Machine-readable citation metadata are in [`CITATION.cff`](CITATION.cff). Code is released under the [MIT License](LICENSE); see [CONTRIBUTING.md](CONTRIBUTING.md) for verification expectations.
