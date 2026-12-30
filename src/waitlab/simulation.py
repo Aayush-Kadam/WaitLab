@@ -85,6 +85,8 @@ def basin_experiment(model, initial_states, steps=500, dt=0.03):
 
 
 def shock_response_experiment(model, direction, magnitudes=(0.001, 0.01, 0.05, 0.1), tol=1e-10):
+    if not np.isfinite(tol) or tol <= 0:
+        raise ValueError("tol must be positive and finite")
     base, base_metadata = model.solve(require_convergence=True)
     vector = np.asarray(direction, dtype=float)
     if vector.shape != base.shape or not np.all(np.isfinite(vector)) or np.linalg.norm(vector) == 0:
@@ -99,17 +101,18 @@ def shock_response_experiment(model, direction, magnitudes=(0.001, 0.01, 0.05, 0
     for magnitude in magnitudes:
         if magnitude <= 0 or not np.isfinite(magnitude):
             raise ValueError("shock magnitudes must be positive and finite")
-        state, converged, boundary = base.copy(), False, False
+        state, boundary = base.copy(), False
         for iteration in range(1, 5001):
             raw = model.response(state) + magnitude * vector
             boundary |= bool(np.any((raw <= 0) | (raw >= 1)))
             update = np.clip(raw, 0, 1)
             next_state = 0.55 * update + 0.45 * state
-            if np.max(np.abs(next_state - state)) < tol:
-                state, converged = next_state, True
-                break
+            small_step = np.max(np.abs(next_state - state)) < tol
             state = next_state
+            if small_step and np.max(np.abs(np.clip(model.response(state) + magnitude * vector, 0, 1) - state)) <= tol:
+                break
         residual = float(np.max(np.abs(np.clip(model.response(state) + magnitude * vector, 0, 1) - state)))
+        converged = bool(np.isfinite(residual) and residual <= tol)
         actual, predicted = state - base, magnitude * linear_unit
         rows.append({"magnitude": magnitude, "linear_norm": float(np.linalg.norm(predicted)), "nonlinear_norm": float(np.linalg.norm(actual)), "approximation_error": float(np.linalg.norm(actual - predicted)), "converged": converged, "iterations": iteration, "residual": residual, "boundary_contact": boundary, "condition_number": condition, "base_converged": base_metadata["converged"], "synthetic": True})
     return pd.DataFrame(rows)

@@ -69,9 +69,14 @@ def cutoff(bounds, average_option, N, psi_scalar, meeting_rate, meeting_derivati
 def complement_substitute_sets(z, total_effect):
     types = np.asarray(z, dtype=float)
     effect = np.asarray(total_effect, dtype=float)
-    if types.shape != effect.shape:
-        raise ValueError("z and total_effect must have the same shape")
-    return {"substitutes": types[effect < 0], "neutral": types[np.isclose(effect, 0)], "complements": types[effect > 0]}
+    if types.shape != effect.shape or not np.all(np.isfinite(types)) or not np.all(np.isfinite(effect)):
+        raise ValueError("z and total_effect must be finite with the same shape")
+    neutral = np.isclose(effect, 0)
+    return {
+        "substitutes": types[(effect < 0) & ~neutral],
+        "neutral": types[neutral],
+        "complements": types[(effect > 0) & ~neutral],
+    }
 
 
 def information_polarization(z, masses, psi_kappa, meeting_rate):

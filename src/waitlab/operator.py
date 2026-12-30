@@ -89,25 +89,22 @@ class WaitingResponseModel:
             raise ValueError("w must be a finite vector with n_types entries")
         waiting = np.clip(waiting, 0.0, 1.0)
         pool = self.arrivals / self.s.departure
-        converged = False
-        for iteration in range(1, max_iter + 1):
-            distribution = pool / pool.sum()
-            hazard = self.meeting_rate(pool.sum()) * (self.match_probability() @ distribution) * (
+        def flow_update(state):
+            distribution = state / state.sum()
+            hazard = self.meeting_rate(state.sum()) * (self.match_probability() @ distribution) * (
                 1.0 - waiting
             )
-            update = self.arrivals / (self.s.departure + hazard)
+            return self.arrivals / (self.s.departure + hazard)
+
+        for iteration in range(1, max_iter + 1):
+            update = flow_update(pool)
             next_pool = damping * update + (1.0 - damping) * pool
-            if np.max(np.abs(next_pool - pool)) < tol:
-                pool = next_pool
-                converged = True
-                break
+            small_step = np.max(np.abs(next_pool - pool)) < tol
             pool = next_pool
-        distribution = pool / pool.sum()
-        hazard = self.meeting_rate(pool.sum()) * (self.match_probability() @ distribution) * (
-            1.0 - waiting
-        )
-        fixed_update = self.arrivals / (self.s.departure + hazard)
-        residual = float(np.max(np.abs(fixed_update - pool)))
+            if small_step and np.max(np.abs(flow_update(pool) - pool)) <= tol:
+                break
+        residual = float(np.max(np.abs(flow_update(pool) - pool)))
+        converged = bool(np.isfinite(residual) and residual <= tol)
         metadata = {"converged": converged, "iterations": iteration, "residual": residual}
         if require_convergence and not converged:
             raise ConvergenceError(f"stationary pool did not converge; residual={residual:.3e}")
@@ -146,16 +143,15 @@ class WaitingResponseModel:
         if waiting.shape != (self.s.n_types,) or not np.all(np.isfinite(waiting)):
             raise ValueError("initial must be a finite vector with n_types entries")
         waiting = np.clip(waiting, 0.0, 1.0)
-        converged = False
         for iteration in range(1, max_iter + 1):
             update = self.response(waiting)
             next_waiting = damping * update + (1.0 - damping) * waiting
-            if np.max(np.abs(next_waiting - waiting)) < tol:
-                waiting = next_waiting
-                converged = True
-                break
+            small_step = np.max(np.abs(next_waiting - waiting)) < tol
             waiting = next_waiting
+            if small_step and np.max(np.abs(self.response(waiting) - waiting)) <= tol:
+                break
         residual = float(np.max(np.abs(self.response(waiting) - waiting)))
+        converged = bool(np.isfinite(residual) and residual <= tol)
         metadata = {"converged": converged, "iterations": iteration, "residual": residual}
         if require_convergence and not converged:
             raise ConvergenceError(f"waiting response did not converge; residual={residual:.3e}")
