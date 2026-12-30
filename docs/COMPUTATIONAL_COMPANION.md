@@ -30,7 +30,7 @@ For opposite-side unmatched measure mu with positive mass N and normalized distr
 
 `retention.decompose` evaluates these terms element by element. It requires nonnegative weights with positive total mass, finite option values, and a positive finite meeting rate. The composition term is centered by construction: its mass-weighted integral is zero. This is a frozen-value derivative. It does not include induced value, strategy, or future-pool responses.
 
-When the partner-value function is continuous and strictly increasing and the target lies in its range, `retention.cutoff` solves the paper's scalar cutoff equation by a bracketed root finder. Endpoint tolerance is explicit. If range inclusion fails, the routine returns no scalar cutoff; if monotonicity is unavailable, the companion function reports complement, neutral, and substitute sets on a grid. This avoids inventing uniqueness where the theorem's conditions do not hold.
+When the partner-value function is continuous and strictly increasing and the target lies in its range, `retention.cutoff` solves the paper's scalar cutoff equation by a bracketed root finder. Endpoint tolerance is explicit. If range inclusion fails, the routine returns no scalar cutoff; if monotonicity is unavailable, the companion function reports disjoint complement, neutral, and substitute sets on a grid, assigning effects numerically close to zero only to the neutral set. This avoids inventing uniqueness where the theorem's conditions do not hold.
 
 ## 3. Closed-form benchmark
 
@@ -44,7 +44,7 @@ Welfare change is evaluated under the additional accounting in Equations (25)-(2
 
 The continuous type space is represented by evenly spaced interior bins. Arrivals are distributed uniformly across bins. Given a waiting vector w, the stationary-pool routine iterates a discretized flow-balance map. Each bin's stock equals its arrival flow divided by exogenous departure plus an endogenous match-exit hazard. The hazard depends on total pool mass, the partner distribution, a bounded match-probability matrix, and one minus the retained waiting probability.
 
-Iteration uses damping. Convergence is defined by the change in the damped state, while the reported residual is recomputed from the undamped fixed-point map at the returned iterate. Parameters, shapes, finite values, tolerance, iteration limit, and damping are validated. Downstream scientific routines request strict convergence and fail explicitly rather than silently using a last iterate.
+Iteration uses damping. A small damped step alone does not establish convergence. The solver must verify that the undamped fixed-point residual at the returned iterate is no larger than the requested tolerance. Parameters, shapes, finite values, tolerance, iteration limit, and damping are validated. Downstream scientific routines request strict convergence and fail explicitly rather than silently using a last iterate.
 
 This solver establishes a numerical fixed point for the declared discretization. It does not prove global uniqueness of the paper's stationary measure. Type evolution under Equation (33) is not implemented because it requires an application-specific generator, domain, and boundary conditions.
 

@@ -16,8 +16,9 @@ class BenchmarkParameters:
     tau: float = 0.0
 
     def validate(self):
-        if min(self.alpha, self.rho, self.eta, self.L, self.pi, self.cbar) <= 0 or self.tau < 0:
-            raise ValueError("Paper benchmark requires positive primitives and tau >= 0")
+        primitives = [self.alpha, self.rho, self.eta, self.L, self.pi, self.cbar, self.tau]
+        if not np.all(np.isfinite(primitives)) or min(primitives[:-1]) <= 0 or self.tau < 0:
+            raise ValueError("Paper benchmark requires finite positive primitives and finite tau >= 0")
 
 
 class BenchmarkModel:
