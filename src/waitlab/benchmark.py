@@ -35,6 +35,51 @@ class BenchmarkModel:
         return -self.p.alpha - self.p.tau - self.p.rho * self.mass(x) + self.p.eta * self.high_share(x)
     def best_response(self, x): return np.clip(self.waiting_advantage(x) / self.p.cbar, 0.0, 1.0)
     def adjustment(self, x): return self.waiting_advantage(x) - self.p.cbar * np.asarray(x)
+    def projected_adjustment(self, x):
+        """Feasible continuous-time best-response adjustment on [0, 1].
+
+        Distinct from historical unprojected payoff-gap adjustment().
+        """
+        state = np.asarray(x, dtype=float)
+        if not np.all(np.isfinite(state)) or np.any((state < 0) | (state > 1)):
+            raise ValueError("State must be finite and in [0, 1]")
+        return self.best_response(state) - state
+
+    def interior_stability(self, x, tolerance=1e-9):
+        """Local linear tests for an interior best-response fixed point.
+
+        Nonhyperbolic cases are inconclusive, not certified stable/unstable.
+        """
+        if not np.isfinite(x) or not 0 < x < 1:
+            raise ValueError("Stability diagnostic requires an interior state")
+        if not np.isfinite(tolerance) or tolerance <= 0:
+            raise ValueError("Tolerance must be positive and finite")
+        if abs(float(self.projected_adjustment(x))) > tolerance:
+            raise ValueError("State does not satisfy the fixed point within tolerance")
+        response_slope = float(self.adjustment_derivative(x) / self.p.cbar + 1)
+        continuous_slope = response_slope - 1
+        discrete_margin = abs(response_slope) - 1
+        return {
+            "response_slope": response_slope,
+            "continuous_slope": continuous_slope,
+            "continuous_stable": None if abs(continuous_slope) <= tolerance else continuous_slope < 0,
+            "discrete_stable": None if abs(discrete_margin) <= tolerance else discrete_margin < 0,
+        }
+
+    def constrained_charge(self):
+        """Infimum nonnegative charge for removing positive feasible fixed points.
+
+        Equality need not eliminate a positive fixed point (fold or x=1).
+        Unconstrained historical critical_charge() is deliberately unchanged.
+        """
+        x = float(np.clip((np.sqrt(self.p.eta * self.p.pi * self.p.L / self.C) - self.p.L)
+                          / self.p.pi, 0.0, 1.0))
+        # Compute the zero-charge payoff gap directly; subtracting and adding a
+        # large current tau can erase the entire economically relevant gap.
+        maximum = float(-self.p.alpha - self.p.rho * self.mass(x)
+                        + self.p.eta * self.high_share(x) - self.p.cbar * x)
+        return max(maximum, 0.0), x
+
     def threshold(self): return (np.sqrt(self.A) + np.sqrt(self.C * self.p.L / self.p.pi)) ** 2
     def fold_state(self): return np.sqrt(self.A * self.p.L / (self.C * self.p.pi))
     def discriminant(self):
