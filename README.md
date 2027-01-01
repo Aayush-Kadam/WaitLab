@@ -85,3 +85,23 @@ The `v1.0.0` research engine passed 29 tests, Ruff static checks, deterministic 
 ## Citation and license
 
 Cite WAITLAB v1.0.0 using [DOI 10.5281/zenodo.22672849](https://doi.org/10.5281/zenodo.22672849). Machine-readable citation metadata are in [`CITATION.cff`](CITATION.cff). Code is released under the [MIT License](LICENSE); see [CONTRIBUTING.md](CONTRIBUTING.md) for verification expectations.
+
+### Feasible benchmark diagnostics (private additive candidate)
+
+The original `adjustment`, `equilibria`, and `critical_charge` methods and historical
+artifacts retain their original benchmark semantics. The unprojected payoff-gap
+law has a negative derivative of the state at zero, so it is not the bounded
+state dynamics. For the feasible scalar law use `projected_adjustment(x)`, which
+returns `best_response(x) - x` on the closed unit interval. For an interior fixed
+point, `interior_stability(x)` distinguishes continuous local linear stability
+(response slope minus one < 0) from discrete full best-response iteration
+(absolute response slope < 1). Marginal tests return inconclusive, not a nonlinear
+stability certification. These tests apply only to the scalar benchmark, not the
+separate stationary theory in the provisional paper.
+
+`constrained_charge()` returns the infimum nonnegative charge and the maximizing
+feasible state of the zero-charge payoff gap on [0, 1]. Equality can retain a
+positive fixed point at an interior fold or at the upper boundary. A strictly
+larger charge removes positive feasible fixed points in this scalar model. This
+is not a welfare optimal policy or empirical result. No original API, app tab,
+release label or published artifact is reinterpreted by these additive methods.
