@@ -98,38 +98,80 @@ def fold_diagnostics(J, transversality=None, curvature=None, tol=1e-7):
     )
 
 
-def map_fold_diagnostics(response, state, parameter, parameter_step=1e-5, state_step=1e-4):
-    """Compute finite-dimensional fold projections for Phi(w,k)=w-T(w,k)."""
-    state = np.asarray(state, dtype=float)
-    base = np.asarray(response(state, parameter), dtype=float)
-    if base.shape != state.shape:
-        raise ValueError("response and state must have the same shape")
+def map_fold_diagnostics(response, state, parameter, parameter_step=1e-5, state_step=1e-4,
+                         *, root_tol=1e-10):
+    """Root-gated numerical necessary fold evidence for Phi(w,k)=w-T(w,k).
+
+    Off-root input is rejected. FoldDiagnostics.residual remains the spectral
+    eigenpair residual, not the fixed-point residual. This is not a proof.
+    """
+    def real_array(value):
+        raw = np.asarray(value)
+        if raw.dtype.kind not in "iuf" or not np.all(np.isfinite(raw)):
+            raise ValueError("expected finite real numeric input")
+        out = raw.astype(float)
+        if not np.all(np.isfinite(out)):
+            raise ValueError("input not representable as finite float")
+        return out
+
+    def scalar(value, positive=False):
+        arr = real_array(value)
+        if arr.ndim != 0 or (positive and not float(arr) > 0):
+            raise ValueError("expected finite real scalar")
+        return float(arr)
+
+    state = real_array(state)
+    if state.ndim != 1 or not state.size:
+        raise ValueError("expected nonempty state vector")
+    parameter = scalar(parameter)
+    parameter_step = scalar(parameter_step, positive=True)
+    state_step = scalar(state_step, positive=True)
+    root_tol = scalar(root_tol, positive=True)
+
+    def evaluate(w, k):
+        out = real_array(response(w.copy(), k))
+        if out.shape != state.shape:
+            raise ValueError("response and state must have the same shape")
+        return out
+
+    def stencil(x, delta):
+        plus, minus = x + delta, x - delta
+        if (not np.all(np.isfinite(plus)) or not np.all(np.isfinite(minus))
+                or np.array_equal(plus, x) or np.array_equal(minus, x)
+                or np.array_equal(plus, minus)):
+            raise ValueError("stencil not representably distinct and finite")
+        return plus, minus
+
+    base = evaluate(state, parameter)
+    phi_0 = state - base
+    if not np.all(np.isfinite(phi_0)) or np.max(np.abs(phi_0)) > root_tol:
+        raise ValueError("not a fixed point within tolerance")
     n = len(state)
     J = np.empty((n, n))
     for j in range(n):
         direction = np.zeros(n)
         direction[j] = state_step
-        J[:, j] = (
-            np.asarray(response(state + direction, parameter))
-            - np.asarray(response(state - direction, parameter))
-        ) / (2 * state_step)
+        wp, wm = stencil(state, direction)
+        J[:, j] = (evaluate(wp, parameter) - evaluate(wm, parameter)) / (wp[j] - wm[j])
     mode = spectrum(J)
     right, left = mode["right"], mode["left"]
-    phi_plus = state - np.asarray(response(state, parameter + parameter_step))
-    phi_minus = state - np.asarray(response(state, parameter - parameter_step))
-    phi_parameter = (phi_plus - phi_minus) / (2 * parameter_step)
-    phi_0 = state - base
-    phi_r_plus = state + state_step * right - np.asarray(
-        response(state + state_step * right, parameter)
-    )
-    phi_r_minus = state - state_step * right - np.asarray(
-        response(state - state_step * right, parameter)
-    )
+    if (abs(mode["nearest_to_one"].imag) > 1e-10
+            or np.max(np.abs(np.imag(right))) > 1e-10
+            or np.max(np.abs(np.imag(left))) > 1e-10
+            or mode["separation"] <= 1e-7 * max(1.0, float(np.linalg.norm(J, ord=2)))):
+        return fold_diagnostics(J), J
+    right, left = np.real(right), np.real(left)
+    kp, km = stencil(parameter, parameter_step)
+    phi_plus = state - evaluate(state, kp)
+    phi_minus = state - evaluate(state, km)
+    phi_parameter = (phi_plus - phi_minus) / (kp - km)
+    wp, wm = stencil(state, state_step * right)
+    phi_r_plus = wp - evaluate(wp, parameter)
+    phi_r_minus = wm - evaluate(wm, parameter)
     second = (phi_r_plus - 2 * phi_0 + phi_r_minus) / state_step**2
-    transversality = np.real_if_close(left.T @ phi_parameter).item()
-    curvature = np.real_if_close(left.T @ second).item()
-    diagnostics = fold_diagnostics(J, transversality, curvature)
-    return diagnostics, J
+    transversality = scalar(left.T @ phi_parameter)
+    curvature = scalar(left.T @ second)
+    return fold_diagnostics(J, transversality, curvature), J
 
 
 def comparative_static(J, T_alpha, condition_limit=1e12):
